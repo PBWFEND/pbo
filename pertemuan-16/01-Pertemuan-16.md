@@ -200,7 +200,7 @@ python3 ../code/pertemuan-16/project_checklist.py
 | Refleksi dan integritas individual | 10% | Keputusan desain, pemahaman, dan bantuan AI dijelaskan secara jujur |
 | **Total** | **100%** | |
 
-Penilaian didasarkan pada project yang dikumpulkan oleh masing-masing mahasiswa.
+Bobot pada tabel merupakan komposisi penilaian internal UAS. Nilai UAS ini berkontribusi **40%** terhadap nilai akhir mata kuliah. Penilaian didasarkan pada project yang dikumpulkan oleh masing-masing mahasiswa.
 
 ---
 
@@ -306,7 +306,7 @@ Kerjakan project sesuai [Soal UAS Pertemuan 16](./02-Soal-UAS-Pertemuan-16.md). 
 | Testing | Test case dan test otomatis | Menyertakan hasil aktual dari test |
 | Dokumentasi | README dan refleksi | Instruksi, batasan, keputusan desain, serta penggunaan AI |
 
-Pengumpulan dilakukan satu kali oleh setiap mahasiswa dalam format folder atau repository project. Pastikan seluruh berkas dapat dibuka dan instruksi menjalankan aplikasi serta test tersedia. Penilaian UAS berbobot **15%** dari nilai akhir mata kuliah.
+Pengumpulan dilakukan satu kali oleh setiap mahasiswa dalam format folder atau repository project. Pastikan seluruh berkas dapat dibuka dan instruksi menjalankan aplikasi serta test tersedia. Penilaian UAS berbobot **40%** dari nilai akhir mata kuliah.
 
 Checklist sebelum mengumpulkan:
 
@@ -337,7 +337,7 @@ Kode praktikum:
 
 ---
 
-## 24. Refleksi Akhir dan Arah Lanjutan
+## 19. Refleksi Akhir dan Arah Lanjutan
 
 Enam belas minggu membentuk tahapan pembelajaran OOP yang saling berkaitan. Minggu 1 sampai 7 membangun pemahaman tentang `class`, `object`, encapsulation, inheritance, polymorphism, abstraction, dan perbedaan pendekatan OOP dengan procedural. Minggu 8 mengukur pemahaman konsep dan penerapannya melalui UTS. Minggu 9 sampai 11 menerapkan konsep OOP untuk implementasi, analisis class, dan relasi antar-class. Minggu 12 sampai 15 mengembangkan mini project melalui CRUD, validation, exception handling, refactoring, testing, dan dokumentasi. Minggu 16 menutup tahapan tersebut dengan pengumpulan final project individual.
 

@@ -5,7 +5,7 @@
 **Pertemuan:** 16  
 **CPMK:** CPMK116  
 **Bentuk:** Pengumpulan final project individual
-**Bobot:** 15%
+**Bobot:** 40% dari nilai akhir mata kuliah
 
 > **Penting:** Setiap mahasiswa mengerjakan dan mengumpulkan project sendiri. Penilaian dilakukan dari berkas yang diserahkan; tidak ada presentasi, demo, tanya jawab, atau pembagian tugas kelompok.
 
@@ -176,7 +176,7 @@ Gunakan [Template Penyelesaian UAS Pertemuan 16](./03-Template-Penyelesaian-UAS-
 | Refleksi dan integritas individual | 10% | Keputusan desain, pemahaman, dan bantuan AI dijelaskan secara jujur |
 | **Total** | **100%** | |
 
-Nilai UAS ini berkontribusi **15%** terhadap nilai akhir mata kuliah. Penilaian didasarkan pada berkas yang dikumpulkan oleh masing-masing mahasiswa.
+Bobot pada tabel merupakan komposisi penilaian internal UAS. Nilai UAS ini berkontribusi **40%** terhadap nilai akhir mata kuliah. Penilaian didasarkan pada berkas yang dikumpulkan oleh masing-masing mahasiswa.
 
 ## L. Checklist Sebelum Pengumpulan
 
