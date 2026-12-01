@@ -8,11 +8,11 @@
 - Waktu: 20 menit
 - Jumlah: 5 soal, masing-masing 20 poin
 - Dikerjakan secara individu, kecuali ada arahan dosen
-- Soal 2–5 berbasis kode dan skenario
+- Soal 2–5 berbasis kode dan skenario kasus
 
 ## Soal 1 — Test Case
 
-Jelaskan komponen minimal sebuah test case. Mengapa `expected result` harus ditentukan sebelum program dijalankan?
+Jelaskan komponen minimal sebuah test case. Mengapa `expected result` harus ditetapkan sebelum program dijalankan?
 
 ## Soal 2 — Assertion
 
@@ -35,7 +35,7 @@ Tuliskan dua test method: satu untuk kapasitas valid dan satu untuk kapasitas `0
 
 ## Soal 4 — Evaluasi Testing
 
-Sebuah test hanya memeriksa bahwa program tidak mengalami crash, tetapi tidak memeriksa nilai hasil operasi. Jelaskan keterbatasan test tersebut dan assertion yang dapat ditambahkan.
+Sebuah test hanya memeriksa bahwa program tidak menaikkan exception, tetapi tidak memeriksa nilai hasil operasi. Jelaskan keterbatasan test tersebut dan assertion yang dapat ditambahkan.
 
 ## Soal 5 — Dokumentasi dan Presentasi
 

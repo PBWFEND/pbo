@@ -1,14 +1,14 @@
-"""Contoh checklist kesiapan UAS / Project Defense."""
+"""Contoh checklist pemeriksaan berkas final project individual."""
 
 
-class ChecklistDefense:
-    """Menyimpan dan menampilkan status kesiapan project."""
+class ChecklistPengumpulan:
+    """Menyimpan dan menampilkan status kelengkapan project."""
 
     def __init__(self, nama_project):
         if not nama_project:
             raise ValueError("Nama project wajib diisi")
         self.nama_project = nama_project
-        self.__items = []
+        self.__items = []  # Daftar privat untuk menyimpan item pemeriksaan.
 
     def tambah_item(self, deskripsi, selesai=False):
         if not deskripsi:
@@ -32,12 +32,11 @@ class ChecklistDefense:
 
 # === Program utama ===
 if __name__ == "__main__":
-    checklist = ChecklistDefense("Sistem Peminjaman Ruang")
-    checklist.tambah_item("Source code dapat dijalankan")
-    checklist.tambah_item("Test utama sudah dijalankan")
-    checklist.tambah_item("Demo dan README sudah disiapkan")
+    checklist = ChecklistPengumpulan("Sistem Peminjaman Ruang")
+    checklist.tambah_item("Project dan identitas penulis bersifat individual")
+    checklist.tambah_item("Source code dan enam test case sudah diperiksa")
+    checklist.tambah_item("README, diagram, dan refleksi sudah dilengkapi")
 
-    checklist.tandai_selesai(1)
     checklist.tandai_selesai(2)
     checklist.tampilkan()
     print("Semua selesai:", checklist.semua_selesai())

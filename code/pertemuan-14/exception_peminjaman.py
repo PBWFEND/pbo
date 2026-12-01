@@ -15,7 +15,11 @@ class Ruang:
     def __init__(self, kode, nama, kapasitas):
         if not kode or not nama:
             raise ValueError("Kode dan nama ruang wajib diisi")
-        if not isinstance(kapasitas, int) or kapasitas <= 0:
+        if (
+            isinstance(kapasitas, bool)
+            or not isinstance(kapasitas, int)
+            or kapasitas <= 0
+        ):
             raise ValueError("Kapasitas harus bilangan bulat positif")
         self.kode = kode
         self.nama = nama
@@ -29,12 +33,12 @@ class LayananPeminjaman:
     """Mengelola ruang dengan validation dan custom exception."""
 
     def __init__(self):
-        self.__ruang = {}
+        self.__ruang = {}  # Collection privat dengan name mangling.
 
     def tambah_ruang(self, ruang):
         if ruang.kode in self.__ruang:
             raise DataDuplikatError(f"Kode ruang {ruang.kode} sudah digunakan")
-        self.__ruang[ruang.kode] = ruang
+        self.__ruang[ruang.kode] = ruang  # Simpan object agar pencarian memakai kode.
 
     def cari_ruang_wajib(self, kode):
         ruang = self.__ruang.get(kode)
@@ -43,10 +47,14 @@ class LayananPeminjaman:
         return ruang
 
     def ubah_kapasitas(self, kode, kapasitas_baru):
-        if not isinstance(kapasitas_baru, int) or kapasitas_baru <= 0:
+        if (
+            isinstance(kapasitas_baru, bool)
+            or not isinstance(kapasitas_baru, int)
+            or kapasitas_baru <= 0
+        ):
             raise ValueError("Kapasitas harus bilangan bulat positif")
         ruang = self.cari_ruang_wajib(kode)
-        ruang.kapasitas = kapasitas_baru
+        ruang.kapasitas = kapasitas_baru  # Ubah state object setelah validation.
 
     def daftar_ruang(self):
         return list(self.__ruang.values())

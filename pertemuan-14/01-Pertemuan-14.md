@@ -57,7 +57,7 @@ timeline
         Minggu 14 : Validation, debugging, dan refactoring
     section Evaluasi
         Minggu 15 : Testing, dokumentasi, dan presentasi
-        Minggu 16 : UAS / Project Defense
+        Minggu 16 : UAS / Pengumpulan Final Project Individual
 ```
 
 ---
@@ -123,14 +123,13 @@ except ValueError:
     print("Kapasitas harus berupa bilangan bulat.")
 ```
 
-Tangani exception secara spesifik:
+Tangani exception yang memang menjadi kontrak operasi:
 
 ```python
 try:
-    ruang = layanan.cari_ruang(kode)
-    print(ruang.nama)
-except AttributeError:
-    print("Ruang tidak ditemukan.")
+    ruang = Ruang("R001", "Lab 1", 0)
+except ValueError as error:
+    print(f"Data ruang ditolak: {error}")
 ```
 
 Namun, pengecekan `None` sering lebih tepat jika method `cari_ruang()` memang mendokumentasikan bahwa data tidak ditemukan akan menghasilkan `None`. Jangan menggunakan `except` untuk menutupi kesalahan desain atau kesalahan penamaan attribute.
@@ -184,12 +183,18 @@ class Ruang:
     def __init__(self, kode, nama, kapasitas):
         if not kode or not nama:
             raise ValueError("Kode dan nama ruang wajib diisi")
-        if not isinstance(kapasitas, int) or kapasitas <= 0:
+        if (
+            isinstance(kapasitas, bool)
+            or not isinstance(kapasitas, int)
+            or kapasitas <= 0
+        ):
             raise ValueError("Kapasitas harus bilangan bulat positif")
         self.kode = kode
         self.nama = nama
         self.kapasitas = kapasitas
 ```
+
+Pengecekan menolak `bool` secara khusus karena pada Python, `bool` merupakan turunan dari `int`, tetapi `True` bukan kapasitas yang valid.
 
 Validation pada class menjaga invariant object. Validation pada service menjaga aturan yang melibatkan beberapa object, misalnya ruang harus terdaftar sebelum pengajuan disimpan.
 
@@ -291,6 +296,8 @@ flowchart TD
 
 Diagram tersebut menunjukkan pemisahan validation, aturan service, dan perubahan state object.
 
+Contoh [`exception_peminjaman.py`](../code/pertemuan-14/exception_peminjaman.py) berfokus pada validation `Ruang`, custom exception untuk data duplikat atau tidak ditemukan, dan penanganan exception pada batas program. Contoh tersebut tidak memuat class `Peminjaman` atau aturan penghapusan ruang aktif; tambahkan aturan itu pada mini project yang Anda kembangkan.
+
 ---
 
 ## 12. Latihan Terbimbing: Memperbaiki Mini Project
@@ -328,6 +335,8 @@ Bentuk kelompok 3–4 orang:
 5. Lakukan satu refactoring pada method yang memiliki duplikasi.
 6. Jalankan kembali skenario sebelum dan sesudah refactoring.
 
+Aktivitas kelompok ini untuk latihan dan umpan balik di kelas. Setiap mahasiswa tetap menyiapkan project UAS secara individual.
+
 ---
 
 ## 14. Latihan Individu
@@ -335,7 +344,7 @@ Bentuk kelompok 3–4 orang:
 Lengkapi scaffold exception handling dengan ketentuan berikut:
 
 1. Buat custom exception untuk data tidak ditemukan dan data duplikat.
-2. Tambahkan validation pada class `Ruang` dan `Peminjaman`.
+2. Tambahkan validation pada class `Ruang` dan service. Jika project Anda memiliki class `Peminjaman`, validasi juga statusnya pada class tersebut.
 3. Tangani exception pada program utama dengan `try` dan `except` spesifik.
 4. Uji minimal enam skenario berhasil dan gagal.
 5. Refactor satu method tanpa mengubah hasil operasi CRUD.
@@ -403,15 +412,16 @@ Checklist:
 
 ## 18. Persiapan menuju Pertemuan 15
 
-Pada Pertemuan 15, mahasiswa akan mempelajari testing, dokumentasi, dan presentasi mini project.
+Pada Pertemuan 15, mahasiswa akan mempelajari testing, dokumentasi, dan presentasi mini project. Presentasi atau demo pada pertemuan tersebut merupakan aktivitas pembelajaran; UAS Pertemuan 16 dinilai dari final project yang dikumpulkan secara individual tanpa presentasi, demo, atau tanya jawab.
 
 Persiapkan hal berikut:
 
 - kumpulkan daftar skenario pengujian dari Pertemuan 13–14;
 - tinjau kembali hasil debugging dan refactoring;
-- siapkan README mini project;
+- siapkan README mini project dengan identitas penulis individual;
 - pastikan program dapat dijalankan dari instruksi yang ditulis;
-- pilih fitur utama yang akan didemonstrasikan.
+- pilih fitur utama untuk aktivitas presentasi mini project pada Pertemuan 15;
+- pastikan source code, test, dan dokumentasi siap dikumpulkan sebagai final project individual pada UAS.
 
 ---
 

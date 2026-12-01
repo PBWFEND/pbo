@@ -31,6 +31,17 @@ class TestPeminjaman(unittest.TestCase):
         with self.assertRaises(DataDuplikatError):
             layanan.ajukan(pengajuan_duplikat)
 
+    def test_hapus_ruang_tanpa_peminjaman(self):
+        layanan = buat_data_awal()
+        self.assertTrue(layanan.hapus_ruang("R001"))
+        self.assertIsNone(layanan.cari_ruang("R001"))
+
+    def test_hapus_ruang_dengan_peminjaman_aktif_ditolak(self):
+        layanan = buat_data_awal()
+        layanan.ajukan(Peminjaman("P001", "R001", "Nadia"))
+        self.assertFalse(layanan.hapus_ruang("R001"))
+        self.assertIsNotNone(layanan.cari_ruang("R001"))
+
 
 # === Program utama ===
 if __name__ == "__main__":

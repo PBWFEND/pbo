@@ -20,5 +20,5 @@
 | **13** | **9 Des 2026**  | CPMK115 | CRUD & Pengelolaan Data                                                               | Implementasi Create, Read, Update, Delete dengan object                      | Mini project tahap 2         |
 | **14** | **16 Des 2026** | CPMK115 | Exception Handling, Validation, Debugging & Refactoring                               | Pengujian program, menemukan error dan memperbaiki kode                      | Mini project tahap 3         |
 | **15** | **23 Des 2026** | CPMK116 | Testing, Dokumentasi & Presentasi                                                     | Test case, evaluasi aplikasi, dokumentasi dan persiapan demo                 | Testing + dokumentasi + demo |
-| **16** | **30 Des 2026** | CPMK116 | **UAS / Project Defense**                                                             | Demo aplikasi, presentasi, tanya jawab dan pertanggungjawaban desain         | **UAS / Defense – 15%**      |
+| **16** | **30 Des 2026** | CPMK116 | **UAS / Pengumpulan Final Project Individual**                                       | Evaluasi source code, desain OOP, testing, dan dokumentasi dari berkas yang dikumpulkan | **UAS / Final Project – 15%** |
 

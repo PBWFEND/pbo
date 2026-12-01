@@ -34,10 +34,24 @@ class LayananPeminjaman:
     def cari_peminjaman(self, kode):
         return self.__peminjaman.get(kode)
 
+    def hapus_ruang(self, kode):
+        ruang = self.cari_ruang(kode)
+        if ruang is None:
+            return False
+        if any(
+            peminjaman.kode_ruang == kode
+            and peminjaman.status in {"diajukan", "disetujui"}
+            for peminjaman in self.__peminjaman.values()
+        ):
+            return False
+        del self.__ruang[kode]
+        return True
+
     def ubah_status(self, kode, status_baru):
         peminjaman = self.cari_peminjaman(kode)
         if peminjaman is None:
             return False
+        # Perubahan state diteruskan ke object domain agar validation tetap terpusat.
         peminjaman.ubah_status(status_baru)
         return True
 

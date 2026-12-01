@@ -31,6 +31,10 @@ class LayananRuang:
         pass
 
 
+class DataDuplikatError(Exception):
+    """Exception latihan untuk kode ruang yang sudah digunakan."""
+
+
 class TestRuang(unittest.TestCase):
     """Test latihan untuk validation class Ruang."""
 
@@ -56,6 +60,14 @@ class TestLayananRuang(unittest.TestCase):
 
     def test_update_kapasitas(self):
         # LATIHAN 10: Ubah kapasitas lalu periksa state object.
+        pass
+
+    def test_kode_duplikat(self):
+        # LATIHAN 11: Pastikan kode ruang yang sudah ada ditolak.
+        pass
+
+    def test_cari_ruang_tidak_ditemukan(self):
+        # LATIHAN 12: Pastikan pencarian kode yang tidak ada menghasilkan None.
         pass
 
 

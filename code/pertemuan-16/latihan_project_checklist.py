@@ -1,8 +1,8 @@
-"""Scaffold latihan evaluasi dan pertanggungjawaban project defense."""
+"""Scaffold latihan checklist pengumpulan final project individual."""
 
 
-class ChecklistDefense:
-    """Class latihan untuk menyimpan checklist kesiapan project."""
+class ChecklistPengumpulan:
+    """Class latihan untuk menyimpan checklist kelengkapan project."""
 
     def __init__(self, nama_project):
         # LATIHAN 1: Tolak nama project kosong dan siapkan list privat __items.
@@ -25,13 +25,6 @@ class ChecklistDefense:
         # LATIHAN 5: Tampilkan nomor, status, dan deskripsi setiap item.
         pass
 
-
-def buat_pertanyaan_defense():
-    """Fungsi latihan untuk mengembalikan daftar pertanyaan teknis."""
-    # LATIHAN 6: Kembalikan minimal tiga pertanyaan tentang class, testing, dan batasan.
-    pass
-
-
 # === Program utama ===
 if __name__ == "__main__":
-    print("Lengkapi bagian bertanda LATIHAN sebelum melakukan simulasi defense.")
+    print("Lengkapi bagian bertanda LATIHAN untuk memeriksa berkas project.")

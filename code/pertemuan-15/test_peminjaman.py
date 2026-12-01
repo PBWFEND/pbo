@@ -23,12 +23,12 @@ class LayananRuang:
     """Menyimpan ruang dan menyediakan operasi yang dapat diuji."""
 
     def __init__(self):
-        self.__ruang = {}
+        self.__ruang = {}  # Attribute privat menggunakan name mangling.
 
     def tambah_ruang(self, ruang):
         if ruang.kode in self.__ruang:
             raise DataDuplikatError(f"Kode {ruang.kode} sudah digunakan")
-        self.__ruang[ruang.kode] = ruang
+        self.__ruang[ruang.kode] = ruang  # Collection menyimpan object berdasarkan kode.
 
     def cari_ruang(self, kode):
         return self.__ruang.get(kode)
@@ -39,7 +39,7 @@ class LayananRuang:
         ruang = self.cari_ruang(kode)
         if ruang is None:
             return False
-        ruang.kapasitas = kapasitas_baru
+        ruang.kapasitas = kapasitas_baru  # Memperbarui state object yang sudah tersimpan.
         return True
 
 
@@ -75,6 +75,11 @@ class TestLayananRuang(unittest.TestCase):
     def test_update_kode_tidak_ditemukan(self):
         berhasil = self.layanan.ubah_kapasitas("R999", 40)
         self.assertFalse(berhasil)
+
+    def test_cari_kode_tidak_ditemukan(self):
+        hasil = self.layanan.cari_ruang("R999")
+        # Kontrak pencarian mengembalikan None jika kode tidak terdaftar.
+        self.assertIsNone(hasil)
 
 
 # === Program utama ===

@@ -20,11 +20,11 @@
   - [Daftar Isi](#daftar-isi)
   - [1. Keterkaitan Pertemuan dengan RPS OBE](#1-keterkaitan-pertemuan-dengan-rps-obe)
   - [2. Capaian Pembelajaran Pertemuan](#2-capaian-pembelajaran-pertemuan)
-  - [3. Pemantik Kasus: Program Harus Dapat Dibuktikan](#3-pemantik-kasus-program-harus-dapat-dibuktikan)
+  - [3. Pemantik Kasus: Bukti Pengujian yang Diperlukan Sebelum Demo](#3-pemantik-kasus-bukti-pengujian-yang-diperlukan-sebelum-demo)
   - [4. Tujuan dan Level Testing](#4-tujuan-dan-level-testing)
   - [5. Test Case dan Expected Result](#5-test-case-dan-expected-result)
   - [6. Unit Testing dengan `unittest`](#6-unit-testing-dengan-unittest)
-  - [7. Pengujian Berhasil dan Gagal](#7-pengujian-berhasil-dan-gagal)
+  - [7. Pengujian Jalur Berhasil dan Jalur Gagal](#7-pengujian-jalur-berhasil-dan-jalur-gagal)
   - [8. Dokumentasi Mini Project](#8-dokumentasi-mini-project)
   - [9. Persiapan Presentasi dan Demo](#9-persiapan-presentasi-dan-demo)
   - [10. Studi Kasus Evaluasi Mini Project](#10-studi-kasus-evaluasi-mini-project)
@@ -56,7 +56,7 @@ timeline
         Minggu 14 : Validation, debugging, dan refactoring
     section Evaluasi
         Minggu 15 : Testing, dokumentasi, dan presentasi
-        Minggu 16 : UAS / Project Defense
+        Minggu 16 : UAS / Pengumpulan Final Project Individual
 ```
 
 ---
@@ -71,23 +71,23 @@ Setelah mengikuti pertemuan ini, mahasiswa mampu:
 | 2 | Menulis test case | Menentukan input, langkah, expected result, dan actual result |
 | 3 | Menggunakan `unittest` | Membuat test method dengan assertion dan menjalankannya melalui Python 3 |
 | 4 | Mendokumentasikan aplikasi | Menulis tujuan, instalasi, cara menjalankan, fitur, dan batasan project |
-| 5 | Menyiapkan presentasi | Menunjukkan alur fitur, bukti testing, keputusan desain, dan pembagian tugas |
+| 5 | Memaparkan hasil evaluasi | Menjelaskan alur fitur, bukti testing, dan keputusan desain secara individual |
 
 ---
 
-## 3. Pemantik Kasus: Program Harus Dapat Dibuktikan
+## 3. Pemantik Kasus: Bukti Pengujian yang Diperlukan Sebelum Demo
 
-Mini project yang dapat dijalankan belum tentu memenuhi semua kebutuhan. Tim perlu menunjukkan bahwa operasi utama bekerja dan kondisi gagal ditangani.
+Sebuah mini project yang dapat dijalankan belum tentu memenuhi seluruh kebutuhan. Mahasiswa perlu menunjukkan bukti bahwa operasi utama menghasilkan perilaku yang sesuai dan bahwa kondisi gagal ditangani secara terkendali.
 
 Pertanyaan pemantik:
 
 1. Fitur apa yang paling penting untuk diuji sebelum demo?
 2. Bagaimana membuktikan bahwa kode duplikat ditolak?
-3. Apa perbedaan expected result dan actual result?
+3. Apa perbedaan `expected result` dan `actual result`?
 4. Informasi apa yang harus tersedia agar orang lain dapat menjalankan project?
 5. Bagaimana presentasi menjelaskan keputusan class dan relasi antar-object?
 
-Testing bukan hanya mencari error. Testing juga mendokumentasikan perilaku yang diharapkan dari program.
+Testing tidak hanya berfungsi menemukan error. Testing juga mendokumentasikan perilaku yang diharapkan dari program, sehingga hasil pengujian dapat dijadikan bukti saat memaparkan mini project pada pertemuan ini.
 
 ---
 
@@ -95,12 +95,12 @@ Testing bukan hanya mencari error. Testing juga mendokumentasikan perilaku yang 
 
 | Level | Fokus | Contoh |
 | ----- | ----- | ------- |
-| Unit test | Satu class atau method | `Ruang` menolak kapasitas tidak valid |
-| Integration test | Interaksi beberapa object | Service menyimpan `Peminjaman` yang memakai `Ruang` |
-| Acceptance test | Kebutuhan pengguna | Pengguna dapat membuat, membaca, dan memperbarui pengajuan |
-| Manual exploratory test | Perilaku yang belum terwakili | Mencoba urutan menu dan input tidak terduga |
+| `unit test` | Satu class atau method | `Ruang` menolak kapasitas tidak valid |
+| `integration test` | Interaksi beberapa object | `service` menyimpan `Peminjaman` yang memakai `Ruang` |
+| `acceptance test` | Kebutuhan pengguna | Pengguna dapat membuat, membaca, dan memperbarui pengajuan |
+| `manual exploratory test` | Perilaku yang belum terwakili oleh test otomatis | Mencoba urutan menu dan input tidak terduga |
 
-Untuk mini project Python, mulai dengan unit test pada aturan domain dan service. Tambahkan integration test untuk alur utama. Setiap test sebaiknya memiliki satu alasan kegagalan yang jelas.
+Untuk mini project Python, mulailah dari `unit test` pada aturan domain dan `service`. Tambahkan `integration test` untuk alur utama. Usahakan setiap test memeriksa satu kondisi sehingga penyebab kegagalan dapat ditelusuri dengan jelas.
 
 ---
 
@@ -108,15 +108,16 @@ Untuk mini project Python, mulai dengan unit test pada aturan domain dan service
 
 Gunakan format berikut sebelum menulis kode test:
 
-| ID | Skenario | Input | Expected result |
-| -- | -------- | ----- | --------------- |
-| TC-01 | Membuat ruang valid | `R001`, kapasitas `30` | Object tersimpan |
-| TC-02 | Kapasitas tidak valid | `0` | `ValueError` |
-| TC-03 | Kode duplikat | `R001` dua kali | `DataDuplikatError` |
-| TC-04 | Mencari kode tidak ada | `R999` | `DataTidakDitemukanError` |
-| TC-05 | Mengubah kapasitas | `R001` menjadi `40` | Kapasitas object menjadi `40` |
+| ID | Kondisi awal | Skenario | Input | Expected result | Actual result |
+| -- | ------------ | -------- | ----- | --------------- | ------------- |
+| TC-01 | Collection ruang kosong | Membuat ruang valid | `R001`, kapasitas `30` | Object tersimpan | Diisi setelah test |
+| TC-02 | Belum ada object ruang | Kapasitas tidak valid | `0` | `ValueError` | Diisi setelah test |
+| TC-03 | Ruang `R001` sudah tersimpan | Kode duplikat | Tambah `R001` kembali | `DataDuplikatError` | Diisi setelah test |
+| TC-04 | Ruang `R001` tersedia | Mencari kode yang tidak ada | `R999` | Mengembalikan `None` | Diisi setelah test |
+| TC-05 | Kapasitas `R001` adalah `30` | Mengubah kapasitas | `R001` menjadi `40` | Method berhasil dan kapasitas menjadi `40` | Diisi setelah test |
+| TC-06 | Ruang `R001` tersedia | Mengubah kapasitas kode tidak ada | `R999` menjadi `40` | Method mengembalikan `False` | Diisi setelah test |
 
-Test case yang baik menyebutkan kondisi awal, tindakan, dan hasil yang dapat diamati. Hindari expected result yang samar seperti “program berjalan dengan baik”.
+Test case yang baik menyebutkan kondisi awal, tindakan, dan hasil yang dapat diamati. `Expected result` harus ditetapkan sebelum program dijalankan agar hasil pengujian tidak dipengaruhi oleh keluaran program. Hindari `expected result` yang ambigu seperti "program berjalan dengan baik" karena tidak dapat diverifikasi secara objektif.
 
 ---
 
@@ -147,17 +148,19 @@ Assertion yang sering digunakan:
 | Assertion | Penggunaan |
 | --------- | ---------- |
 | `assertEqual(actual, expected)` | Membandingkan dua nilai |
-| `assertTrue(value)` | Memastikan kondisi benar |
-| `assertIsNone(value)` | Memastikan hasil `None` |
-| `assertRaises(Error)` | Memastikan exception terjadi |
+| `assertTrue(value)` | Memastikan nilai hasil bernilai benar (`True`) |
+| `assertIsNone(value)` | Memastikan nilai hasil adalah `None` |
+| `assertRaises(Error)` | Memastikan blok kode menaikkan jenis exception yang diharapkan |
 
 Nama test method harus diawali `test_` agar ditemukan oleh test runner.
 
 ---
 
-## 7. Pengujian Berhasil dan Gagal
+## 7. Pengujian Jalur Berhasil dan Jalur Gagal
 
-Uji jalur normal dan jalur gagal. Jalur gagal bukan berarti test harus gagal; test dinyatakan berhasil jika program menghasilkan penolakan yang memang diharapkan.
+Uji dua jalur perilaku. Jalur berhasil (`happy path`) memeriksa hasil ketika input valid. Jalur gagal (`failure path`) memeriksa apakah program menolak input tidak valid dengan exception yang tepat.
+
+Perlu dibedakan dua hal yang sering tertukar: **status test** dan **perilaku program**. Sebuah test pada jalur gagal dinyatakan **lulus** apabila program menghasilkan penolakan yang memang diharapkan. Sebaliknya, test dinyatakan **gagal** apabila program menerima input yang seharusnya ditolak atau menaikkan exception yang berbeda dari kontraknya.
 
 ```python
 class TestRuang(unittest.TestCase):
@@ -176,10 +179,10 @@ Jangan menguji detail internal yang tidak menjadi kontrak class. Uji perilaku ya
 
 ## 8. Dokumentasi Mini Project
 
-README mini project minimal memuat:
+README mini project untuk pengumpulan individual minimal memuat:
 
 1. nama dan tujuan aplikasi;
-2. anggota tim dan pembagian tanggung jawab;
+2. nama mahasiswa sebagai penulis project;
 3. fitur utama;
 4. struktur folder atau module;
 5. kebutuhan Python dan cara menjalankan program;
@@ -195,7 +198,7 @@ python3 aplikasi.py
 python3 -m unittest discover -s tests -v
 ```
 
-Dokumentasi harus sesuai dengan kondisi kode. Jangan menuliskan fitur yang belum tersedia sebagai fitur selesai.
+Dokumentasi harus sesuai dengan kondisi kode. Jangan menuliskan fitur yang belum tersedia sebagai fitur yang sudah selesai dikerjakan.
 
 ---
 
@@ -208,17 +211,17 @@ Susun presentasi dengan urutan berikut:
 3. class, tanggung jawab, serta relasi object;
 4. alur fitur utama;
 5. potongan hasil testing;
-6. demo skenario berhasil dan satu skenario gagal;
-7. kendala, perbaikan, dan pembagian kontribusi;
+6. demo satu skenario berhasil dan satu skenario gagal;
+7. kendala, perbaikan, dan refleksi individual;
 8. kesimpulan dan pengembangan berikutnya.
 
-Demo harus menggunakan data uji yang sudah disiapkan. Pastikan program dapat dijalankan dari kondisi awal dan siapkan langkah pemulihan apabila input demo tidak sesuai.
+Demo harus menggunakan data uji yang telah disiapkan dan diverifikasi sebelumnya. Pastikan program dapat dijalankan dari kondisi awal, dan siapkan langkah pemulihan apabila input saat demo tidak sesuai dengan skenario.
 
 ---
 
 ## 10. Studi Kasus Evaluasi Mini Project
 
-Tim membuat Sistem Peminjaman Ruang. Fitur utama adalah menambah ruang, membuat pengajuan, mengubah status, dan menolak penghapusan ruang yang masih digunakan.
+Seorang mahasiswa mengembangkan Sistem Peminjaman Ruang. Fitur utamanya adalah menambah ruang, membuat pengajuan, mengubah status, dan menolak penghapusan ruang yang masih digunakan.
 
 ```mermaid
 flowchart TD
@@ -231,7 +234,7 @@ flowchart TD
     F --> G[Presentasi keputusan desain]
 ```
 
-Bukti yang dikumpulkan:
+Bukti yang perlu disiapkan:
 
 - tabel test case;
 - keluaran test runner;
@@ -262,20 +265,20 @@ Langkah latihan:
 3. lengkapi test method dengan assertion yang sesuai;
 4. jalankan test dan catat hasilnya;
 5. tambahkan satu bagian README mini project;
-6. siapkan urutan demo berdurasi singkat.
+6. siapkan urutan pemaparan hasil testing dan keputusan desain.
 
 ---
 
 ## 12. Aktivitas Kelompok
 
-Bentuk kelompok 3–4 orang:
+Bentuk kelompok kecil untuk peer review. Setiap mahasiswa tetap memiliki dan mengumpulkan project secara individual:
 
-1. pilih tiga fitur utama mini project;
-2. buat minimal dua test case untuk setiap fitur;
+1. setiap mahasiswa memilih fitur dari project individualnya;
+2. buat minimal dua test case untuk fitur tersebut;
 3. tukarkan test case dengan kelompok lain untuk ditinjau;
 4. jalankan test dan catat hasil aktual;
 5. perbaiki satu bagian dokumentasi yang belum dapat diverifikasi;
-6. lakukan simulasi presentasi dengan pembagian peran.
+6. paparkan satu keputusan desain dan bukti pengujian dalam diskusi kelas.
 
 ---
 
@@ -332,9 +335,9 @@ Kerjakan [Quiz Pertemuan 15](./02-Quiz-Pertemuan-15.md) setelah pembahasan dan p
 | Komponen | Bentuk | Keterangan |
 | --------- | ------ | ---------- |
 | Test case | Tabel skenario | Input, kondisi awal, expected result, dan actual result |
-| Unit testing | Program Python | Test berhasil dan gagal menggunakan `unittest` |
+| Unit testing | Program Python | Test pada jalur berhasil dan jalur gagal menggunakan `unittest` |
 | Dokumentasi | README mini project | Instruksi menjalankan, fitur, struktur, dan batasan |
-| Presentasi | Simulasi demo | Alur fitur, bukti test, keputusan desain, dan pembagian tugas |
+| Presentasi | Pemaparan mini project | Alur fitur, bukti test, dan keputusan desain individual |
 | Kuis formatif | Uraian dan analisis kode | Mengukur pemahaman Pertemuan 15 |
 
 Checklist:
@@ -344,22 +347,23 @@ Checklist:
 - [ ] Test dapat dijalankan dengan Python 3.
 - [ ] README sesuai dengan fitur yang tersedia.
 - [ ] Demo memiliki data dan alur yang telah diuji.
-- [ ] Setiap anggota memahami kontribusi dan keputusan desain.
+- [ ] README menyebutkan identitas mahasiswa sebagai penulis project.
+- [ ] Setiap mahasiswa dapat menjelaskan keputusan desain project-nya.
 
 ---
 
 ## 17. Persiapan menuju Pertemuan 16
 
-Pada Pertemuan 16, mahasiswa akan melaksanakan UAS / Project Defense.
+Pada Pertemuan 16, setiap mahasiswa mengumpulkan final project UAS secara individual. Penilaian dilakukan dari berkas project; tidak ada presentasi, demo, atau tanya jawab untuk UAS.
 
 Persiapkan hal berikut:
 
-- pastikan semua test utama dapat dijalankan;
-- finalisasi README dan diagram class;
-- siapkan demo dari kondisi awal;
-- siapkan pembagian presentasi dan jawaban atas pertanyaan desain;
-- catat keterbatasan aplikasi serta pengembangan yang direncanakan;
-- bawa bukti kontribusi dan hasil pengujian.
+- pastikan source code dapat dijalankan mengikuti instruksi README;
+- jalankan test dan lengkapi tabel dengan hasil aktual;
+- lengkapi README dengan identitas penulis, tujuan, fitur, cara menjalankan, struktur, dan batasan;
+- periksa diagram class dan dokumen test case agar sesuai dengan source code;
+- tulis refleksi keputusan desain, keterbatasan, dan penggunaan AI jika ada;
+- kumpulkan seluruh berkas sesuai petunjuk pada [Soal UAS Pertemuan 16](../pertemuan-16/02-Soal-UAS-Pertemuan-16.md).
 
 ---
 

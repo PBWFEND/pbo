@@ -4,7 +4,7 @@ from domain import Peminjaman
 from layanan import buat_data_awal
 
 
-def jalankan_demo():
+def jalankan_aplikasi():
     """Menjalankan satu skenario pengajuan dan perubahan status."""
     layanan = buat_data_awal()
     pengajuan = Peminjaman("P001", "R001", "Nadia")
@@ -16,4 +16,4 @@ def jalankan_demo():
 
 # === Program utama ===
 if __name__ == "__main__":
-    jalankan_demo()
+    jalankan_aplikasi()

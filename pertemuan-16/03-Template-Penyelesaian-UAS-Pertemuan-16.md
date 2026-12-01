@@ -1,8 +1,8 @@
-# Template Penyelesaian UAS Pertemuan 16 — Project Defense
+# Template Penyelesaian UAS Pertemuan 16 — Final Project Individual
 
-> Salin template ini ke dalam folder project sebagai `docs/penyelesaian-uas.md`, lalu lengkapi setiap bagian. Gunakan nama class, method, file, dan hasil test yang benar-benar ada pada project Anda.
+> Salin template ini ke dalam folder project sebagai `docs/penyelesaian-uas.md`, lalu lengkapi setiap bagian. Gunakan nama class, method, file, dan hasil test yang benar-benar ada pada project individual Anda.
 >
-> Contoh di bawah menggunakan tema **Sistem Peminjaman Ruang**. Sesuaikan seluruh contoh dengan project kelompok Anda.
+> Contoh di bawah menggunakan tema **Sistem Peminjaman Ruang**. Sesuaikan seluruh contoh dengan project yang Anda kerjakan sendiri.
 
 ## 1. Identitas Project
 
@@ -10,8 +10,8 @@
 | ---------- | --- |
 | Nama project | |
 | Tema aplikasi | |
-| Nama kelompok | |
-| Anggota | |
+| Nama mahasiswa | |
+| NIM | |
 | Repository atau folder project | |
 | Python yang digunakan | |
 
@@ -21,8 +21,8 @@
 | ---------- | --- |
 | Nama project | Sistem Peminjaman Ruang |
 | Tema aplikasi | Pengelolaan ruang dan pengajuan peminjaman |
-| Nama kelompok | Kelompok 2 |
-| Anggota | Nadia, Bima, Sari |
+| Nama mahasiswa | Nadia |
+| NIM | 12345678 |
 | Repository atau folder project | `project-peminjaman-ruang/` |
 | Python yang digunakan | Python 3.12 |
 
@@ -411,13 +411,13 @@ def buat_data_awal():
 #### `aplikasi.py`
 
 ```python
-"""Program utama sederhana untuk demo peminjaman ruang."""
+"""Program utama sederhana untuk menjalankan aplikasi peminjaman ruang."""
 
 from domain import Peminjaman
 from layanan import buat_data_awal
 
 
-def jalankan_demo():
+def jalankan_aplikasi():
     """Menjalankan satu skenario pengajuan dan perubahan status."""
     layanan = buat_data_awal()
     pengajuan = Peminjaman("P001", "R001", "Nadia")
@@ -429,7 +429,7 @@ def jalankan_demo():
 
 # === Program utama ===
 if __name__ == "__main__":
-    jalankan_demo()
+    jalankan_aplikasi()
 ```
 
 #### `tests/test_peminjaman.py`
@@ -482,50 +482,26 @@ python3 -m unittest discover -s tests -v
 
 Output dan jumlah test pada project Anda dapat berbeda. Tuliskan hasil aktual setelah kode benar-benar dijalankan.
 
-## 8. Skenario Demo
+## 8. Berkas yang Dikumpulkan
 
-### 8.1 Skenario berhasil
+Tuliskan lokasi dan fungsi setiap berkas yang diserahkan.
 
-1. 
-2. 
-3. 
+| Berkas | Lokasi | Fungsi |
+| ------ | ------ | ------ |
+| Source code aplikasi | | |
+| Test otomatis | | |
+| README | | |
+| Diagram class atau dokumen desain | | |
+| Tabel test case | | |
+| Refleksi individual | | |
 
-Expected result:
+## 9. Refleksi Pekerjaan Individual
 
-> 
+Jelaskan bagian yang Anda implementasikan, keputusan teknis yang dibuat, dan cara Anda memastikan hasilnya bekerja.
 
-### 8.2 Skenario kondisi gagal
-
-1. 
-2. 
-3. 
-
-Expected result:
-
-> 
-
-### 8.3 Data yang disiapkan
-
-| Data | Nilai |
-| ---- | ----- |
-| | |
-| | |
-
-## 9. Pembagian Presentasi dan Kontribusi
-
-| Anggota | Bagian presentasi | Kontribusi kode atau dokumen |
-| ------- | ----------------- | ---------------------------- |
-| | | |
-| | | |
-| | | |
-
-**Contoh pengisian:**
-
-| Anggota | Bagian presentasi | Kontribusi kode atau dokumen |
-| ------- | ----------------- | ---------------------------- |
-| Nadia | Masalah, tujuan, dan demo Create | Class `Ruang` dan README |
-| Bima | Diagram class dan demo Update | Class `Peminjaman` dan service |
-| Sari | Testing dan kondisi gagal | `tests/test_peminjaman.py` dan tabel test case |
+> Jawaban:
+>
+>
 
 ## 10. Batasan dan Rencana Pengembangan
 
@@ -567,7 +543,7 @@ Jelaskan alasan teknis untuk setiap rencana pengembangan.
 >
 >
 
-**Contoh jawaban:** Pada pengujian awal, kode ruang duplikat menggantikan data lama. Kami memperbaikinya dengan pemeriksaan identifier sebelum object disimpan, lalu menambahkan test `DataDuplikatError`.
+**Contoh jawaban:** Pada pengujian awal, kode ruang duplikat menggantikan data lama. Saya memperbaikinya dengan pemeriksaan identifier sebelum object disimpan, lalu menambahkan test `DataDuplikatError`.
 
 ### 11.3 Bantuan AI yang digunakan
 
@@ -585,12 +561,12 @@ Tuliskan tool AI, tujuan penggunaan, dan verifikasi yang dilakukan.
 
 ## 12. Checklist Akhir
 
-- [ ] Semua bagian template sudah diisi.
+- [ ] Semua bagian template sudah diisi sebagai pekerjaan individual.
 - [ ] Nama class dan method sesuai source code.
 - [ ] Minimal enam test case memiliki hasil aktual.
 - [ ] Minimal empat test otomatis sudah dijalankan.
 - [ ] Diagram class sesuai implementasi.
 - [ ] README dan instruksi eksekusi sudah diuji.
-- [ ] Demo berhasil dan kondisi gagal sudah dilatih.
-- [ ] Setiap anggota memahami kontribusinya.
+- [ ] Petunjuk menjalankan aplikasi dan test sudah dicoba.
+- [ ] Source code, README, test, dan diagram konsisten.
 - [ ] Batasan aplikasi ditulis secara jujur.

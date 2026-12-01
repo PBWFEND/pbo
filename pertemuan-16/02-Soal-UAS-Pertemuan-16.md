@@ -1,124 +1,92 @@
-# Soal UAS Pertemuan 16 — Project Defense Aplikasi OOP
+# Soal UAS Pertemuan 16 — Final Project OOP Individual
 
 **Mata Kuliah:** USA-WP2360214 — Pemrograman Berorientasi Objek  
 **Kode:** USA-WP2360214  
 **Pertemuan:** 16  
 **CPMK:** CPMK116  
-**Bentuk:** Project Defense, demo aplikasi, presentasi, dan tanya jawab  
-**Bobot:** 15%  
-**Waktu demo:** Maksimal 10 menit per kelompok, dilanjutkan tanya jawab
+**Bentuk:** Pengumpulan final project individual
+**Bobot:** 15%
 
-> **Penting:** Dokumen ini adalah instruksi UAS. Setiap kelompok wajib membaca seluruh bagian sebelum menyiapkan aplikasi, dokumen, dan presentasi.
+> **Penting:** Setiap mahasiswa mengerjakan dan mengumpulkan project sendiri. Penilaian dilakukan dari berkas yang diserahkan; tidak ada presentasi, demo, tanya jawab, atau pembagian tugas kelompok.
 
 ---
 
 ## A. Tema UAS
 
-Buat dan pertahankan sebuah aplikasi sederhana berbasis **Object-Oriented Programming dengan Python 3** untuk menyelesaikan masalah pada bidang Sistem Informasi.
+Buat aplikasi sederhana berbasis **Object-Oriented Programming dengan Python 3** untuk menyelesaikan masalah pada bidang Sistem Informasi. Pilih satu tema, misalnya:
 
-Contoh tema:
+- Sistem Peminjaman Ruang;
+- Sistem Perpustakaan;
+- Sistem Pengelolaan Inventaris;
+- Sistem Pengajuan Surat;
+- Sistem Pengelolaan Jadwal Kuliah;
+- Sistem Pengelolaan Layanan Mahasiswa.
 
-- Sistem Peminjaman Ruang
-- Sistem Perpustakaan
-- Sistem Pengelolaan Inventaris
-- Sistem Pengajuan Surat
-- Sistem Pengelolaan Jadwal Kuliah
-- Sistem Pengelolaan Layanan Mahasiswa
+Tema lain dapat dipilih jika tetap sesuai dengan materi OOP. Jika beberapa mahasiswa memilih tema yang sama, source code, desain, test, dan dokumentasi setiap project tetap harus dikerjakan secara individual.
 
-Kelompok dapat memilih tema lain dengan persetujuan dosen. Tema harus memiliki data atau object yang dapat dikelola, minimal melalui operasi Create, Read, Update, dan Delete.
+## B. Ketentuan Pengerjaan
 
----
-
-## B. Ketentuan Kelompok
-
-1. Project dikerjakan secara berkelompok sesuai arahan dosen.
-2. Setiap anggota wajib memiliki kontribusi yang dapat dijelaskan.
-3. Nama anggota dan pembagian tugas harus dicantumkan dalam README.
-4. Setiap anggota dapat dipanggil untuk menjelaskan bagian project yang dikerjakan anggota lain.
-5. Source code yang digunakan saat demo harus sama dengan source code yang dikumpulkan.
-6. Penggunaan AI diperbolehkan sebagai coding assistant, tetapi anggota wajib memahami dan dapat menjelaskan seluruh kode yang dipresentasikan.
-
----
+1. Kerjakan project secara individual.
+2. Cantumkan nama Anda sebagai penulis pada README.
+3. Implementasikan kebutuhan dan desain yang dapat dibuktikan melalui source code.
+4. Pastikan project dapat dijalankan mengikuti instruksi tertulis.
+5. Catat penggunaan AI sebagai coding assistant jika digunakan.
+6. Jangan menyertakan klaim fitur atau hasil test yang tidak didukung berkas project.
 
 ## C. Fitur Wajib
-
-Aplikasi minimal harus memiliki komponen berikut:
 
 ### 1. Class dan Object
 
 - minimal tiga class domain atau layanan;
-- attribute dan method yang memiliki tanggung jawab jelas;
-- object yang saling berinteraksi melalui method;
+- attribute dan method dengan tanggung jawab jelas;
+- interaksi object melalui method;
 - nama class, function, dan variable mengikuti konvensi Python.
 
 ### 2. Pengelolaan Data
 
-- operasi Create untuk menambah data;
-- operasi Read untuk menampilkan atau mencari data;
-- operasi Update untuk mengubah data;
-- operasi Delete untuk menghapus data dengan aturan yang sesuai.
+Implementasikan operasi Create, Read, Update, dan Delete atau operasi setara yang sesuai kebutuhan tema. Jelaskan aturan bisnis yang mengatur operasi tersebut.
 
 ### 3. Validation dan Exception Handling
 
 - minimal tiga aturan validation;
-- minimal satu kondisi input tidak valid;
-- minimal satu kondisi aturan bisnis yang ditolak;
+- mencakup input tidak valid dan kondisi aturan bisnis yang ditolak;
 - exception ditangani secara spesifik;
-- pesan kesalahan membantu pengguna memahami penyebab penolakan.
+- pesan kesalahan membantu menjelaskan penyebab penolakan.
 
 ### 4. Testing
 
 - minimal enam test case;
 - minimal empat test otomatis menggunakan `unittest`;
-- test mencakup jalur berhasil dan jalur gagal;
-- hasil test dapat ditunjukkan saat defense.
+- mencakup jalur berhasil dan gagal;
+- tulis expected result dan actual result berdasarkan pengujian yang benar-benar dilakukan.
 
-### 5. Dokumentasi
+## D. Berkas yang Dikumpulkan
 
-README wajib memuat:
-
-- nama dan tujuan aplikasi;
-- masalah dan pengguna sasaran;
-- anggota kelompok dan pembagian tugas;
-- kebutuhan Python;
-- cara menjalankan aplikasi;
-- cara menjalankan test;
-- daftar fitur;
-- struktur class atau module;
-- contoh alur penggunaan;
-- batasan aplikasi;
-- referensi dan penggunaan AI jika ada.
-
----
-
-## D. Deliverables yang Dikumpulkan
-
-Kumpulkan satu folder atau repository project yang berisi:
+Kumpulkan satu folder atau repository project individual dengan struktur yang sesuai implementasi:
 
 ```text
-project-kelompok/
+project-individual/
 ├── README.md
 ├── aplikasi.py atau package aplikasi/
 ├── tests/
 │   └── test_*.py
-├── docs/
-│   ├── diagram-class.png atau diagram-class.md
-│   └── test-case.md
-└── requirements.txt jika memang menggunakan dependency tambahan
+└── docs/
+    ├── diagram-class.md
+    └── test-case.md
 ```
 
-Jika project tidak menggunakan folder tertentu, struktur dapat disesuaikan. Nama dan lokasi file harus dijelaskan dalam README.
+`requirements.txt` disertakan jika project menggunakan dependency tambahan. Jika struktur project berbeda, jelaskan di README.
 
-File yang wajib tersedia:
+Berkas wajib:
 
 1. source code aplikasi;
 2. test otomatis;
 3. README;
 4. diagram class atau penjelasan struktur class;
-5. tabel test case;
-6. catatan pembagian kontribusi.
+5. tabel minimal enam test case yang telah diisi;
+6. refleksi keputusan desain, batasan project, dan penggunaan AI jika ada.
 
----
+README wajib memuat nama mahasiswa, nama dan tujuan aplikasi, masalah dan pengguna sasaran, kebutuhan Python, cara menjalankan aplikasi dan test, fitur, struktur class atau module, batasan, referensi, dan catatan AI jika digunakan.
 
 ## E. Tugas 1 — Analisis Kebutuhan
 
@@ -130,53 +98,43 @@ Tuliskan dalam README atau dokumen project:
 4. minimal dua aturan atau batasan bisnis;
 5. batasan aplikasi yang belum ditangani.
 
-Contoh kebutuhan fungsional:
+Contoh kebutuhan:
 
 - pengguna dapat menambahkan data ruang;
 - pengguna dapat mencari pengajuan berdasarkan identifier;
 - pengguna dapat memperbarui status pengajuan;
 - sistem menolak penghapusan ruang yang masih digunakan.
 
----
-
 ## F. Tugas 2 — Perancangan OOP
 
 Buat diagram class atau dokumen desain yang menjelaskan:
 
 1. nama dan tanggung jawab setiap class;
-2. attribute utama setiap class;
-3. method utama setiap class;
-4. relasi antar-class;
-5. arah interaksi object;
-6. alasan teknis pembagian tanggung jawab.
+2. attribute dan method utama setiap class;
+3. relasi dan interaksi antar-class;
+4. alasan teknis pembagian tanggung jawab.
 
-Diagram tidak dinilai berdasarkan hiasan visual, tetapi berdasarkan kesesuaian dengan source code yang dipresentasikan.
-
----
+Diagram harus sesuai dengan source code yang dikumpulkan.
 
 ## G. Tugas 3 — Implementasi Aplikasi
 
-Implementasikan aplikasi dengan ketentuan:
-
-1. gunakan Python 3;
-2. gunakan class dan object sebagai struktur utama;
-3. terapkan encapsulation atau validation pada data yang sesuai;
-4. gunakan service atau class pengelola untuk operasi yang melibatkan beberapa object;
-5. pisahkan kode aplikasi dan kode test;
-6. sediakan program utama atau instruksi eksekusi yang jelas;
-7. gunakan standard library Python kecuali dependency tambahan disetujui atau dijelaskan.
-
----
+1. Gunakan Python 3.
+2. Gunakan class dan object sebagai struktur utama.
+3. Terapkan encapsulation atau validation pada data yang sesuai.
+4. Gunakan service atau class pengelola untuk operasi yang melibatkan beberapa object.
+5. Pisahkan kode aplikasi dan test.
+6. Sediakan program utama atau instruksi eksekusi yang jelas.
+7. Gunakan standard library Python kecuali dependency tambahan dijelaskan di README.
 
 ## H. Tugas 4 — Test Case dan Testing
 
-Buat tabel minimal enam test case dengan format berikut:
+Buat tabel minimal enam test case:
 
 | ID | Skenario | Kondisi awal | Input | Expected result | Actual result | Status |
 | -- | -------- | ------------ | ----- | --------------- | ------------- | ------ |
-| TC-01 | Data valid dibuat | Collection kosong | Data valid | Data tersimpan | Diisi setelah test | Lulus/Gagal |
+| TC-01 | Create berhasil | Collection kosong | Data valid | Data tersimpan | Diisi setelah test | Lulus/Gagal |
 
-Minimal test case harus mencakup:
+Test case sekurang-kurangnya mencakup:
 
 - satu Create berhasil;
 - satu Read atau pencarian;
@@ -185,95 +143,56 @@ Minimal test case harus mencakup:
 - satu validation gagal;
 - satu exception atau aturan bisnis gagal.
 
-Jalankan test dengan perintah yang ditulis dalam README, misalnya:
+Jalankan test dengan perintah yang dicantumkan dalam README, misalnya:
 
 ```bash
 python3 -m unittest discover -s tests -v
 ```
 
----
+## I. Tugas 5 — Dokumentasi Project
 
-## I. Tugas 5 — Dokumentasi dan Presentasi
+Lengkapi README dan dokumen pendukung agar project dapat dievaluasi dari berkas yang dikumpulkan. Pastikan dokumentasi menjelaskan:
 
-Buat presentasi singkat dengan urutan berikut:
+1. masalah dan pengguna sasaran;
+2. fitur dan aturan bisnis;
+3. struktur class atau module;
+4. cara menjalankan aplikasi dan test;
+5. hasil aktual pengujian;
+6. batasan aplikasi dan rencana pengembangan;
+7. penggunaan AI dan verifikasi yang dilakukan, jika ada.
 
-1. judul project dan anggota;
-2. masalah dan pengguna sasaran;
-3. fitur utama;
-4. diagram class dan pembagian tanggung jawab;
-5. demo satu alur utama;
-6. demo satu kondisi gagal;
-7. hasil testing;
-8. batasan dan rencana pengembangan;
-9. pembagian kontribusi.
+## J. Template Penyelesaian
 
-Setiap anggota harus berbicara atau menjawab bagian yang ditentukan oleh dosen.
+Gunakan [Template Penyelesaian UAS Pertemuan 16](./03-Template-Penyelesaian-UAS-Pertemuan-16.md) untuk merangkum kebutuhan, desain OOP, implementasi, hasil testing, dokumentasi, dan refleksi individual. Sertakan template yang telah dilengkapi dalam folder project.
 
----
-
-## J. Alur Pelaksanaan Defense
-
-Pada saat UAS, urutan kegiatan adalah:
-
-1. kelompok menyiapkan project dan data demo;
-2. kelompok menyampaikan tujuan dan fitur utama;
-3. kelompok menjalankan demo aplikasi;
-4. kelompok menunjukkan satu kondisi gagal yang ditangani;
-5. kelompok menunjukkan hasil test;
-6. dosen mengajukan pertanyaan teknis;
-7. setiap anggota menjelaskan kontribusi dan keputusan desain;
-8. kelompok menyampaikan batasan aplikasi.
-
-Demo harus dapat diulang. Siapkan data awal dan langkah pemulihan jika terjadi kesalahan input.
-
----
-
-## K. Persiapan Tanya Jawab
-
-Siapkan penjelasan berdasarkan project Anda untuk aspek berikut:
-
-- alasan pemisahan class dan tanggung jawab setiap class;
-- alasan pemilihan `list` atau `dict` untuk collection;
-- lokasi validation, exception handling, dan aturan bisnis;
-- test yang membuktikan perubahan state object;
-- keterbatasan aplikasi dan rencana pengembangan;
-- kontribusi pribadi serta cara menguji bagian yang dikerjakan.
-
-Gunakan [Template Penyelesaian UAS Pertemuan 16](./03-Template-Penyelesaian-UAS-Pertemuan-16.md) untuk menuliskan jawaban, bukti testing, struktur project, skenario demo, dan pembagian kontribusi.
-
----
-
-## L. Rubrik Penilaian
+## K. Rubrik Penilaian
 
 | Komponen | Bobot | Kriteria |
 | -------- | :---: | -------- |
-| Fungsionalitas aplikasi | 30% | Fitur utama dapat dijalankan dan sesuai kebutuhan |
-| Penerapan OOP | 20% | Class, object, attribute, method, dan relasi memiliki tanggung jawab jelas |
-| Testing dan evaluasi | 15% | Test case lengkap, test otomatis tersedia, dan hasil dapat ditunjukkan |
-| Dokumentasi | 10% | README, struktur project, instruksi, dan batasan jelas |
-| Presentasi dan demo | 15% | Demo teratur, dapat diulang, dan menunjukkan fitur serta kondisi gagal |
-| Tanya jawab | 10% | Jawaban sesuai source code dan alasan teknis dapat dipertanggungjawabkan |
+| Fungsionalitas aplikasi | 30% | Fitur berjalan sesuai kebutuhan yang ditulis |
+| Penerapan OOP | 25% | Class, object, attribute, method, dan relasi memiliki tanggung jawab jelas |
+| Testing dan evaluasi | 20% | Test case lengkap dan test otomatis mencakup jalur berhasil serta gagal |
+| Dokumentasi | 15% | README, struktur project, instruksi, dan batasan jelas serta konsisten |
+| Refleksi dan integritas individual | 10% | Keputusan desain, pemahaman, dan bantuan AI dijelaskan secara jujur |
 | **Total** | **100%** | |
 
-Penilaian individu dapat disesuaikan berdasarkan pemahaman kontribusi dan kemampuan menjawab pertanyaan.
+Nilai UAS ini berkontribusi **15%** terhadap nilai akhir mata kuliah. Penilaian didasarkan pada berkas yang dikumpulkan oleh masing-masing mahasiswa.
 
----
+## L. Checklist Sebelum Pengumpulan
 
-## M. Checklist Sebelum Pengumpulan
-
-- [ ] Nama anggota dan pembagian tugas sudah ditulis.
+- [ ] Project dikerjakan secara individual dan nama penulis tercantum.
 - [ ] Source code dapat dijalankan dari instruksi README.
 - [ ] Minimal tiga class tersedia.
-- [ ] CRUD atau pengelolaan data tersedia.
-- [ ] Minimal tiga validation rule tersedia.
+- [ ] Pengelolaan data dan aturan bisnis dijelaskan.
+- [ ] Minimal tiga aturan validation tersedia.
 - [ ] Exception handling digunakan secara spesifik.
-- [ ] Minimal enam test case ditulis.
-- [ ] Minimal empat test otomatis lulus.
-- [ ] Diagram class sesuai dengan source code.
-- [ ] README memuat cara menjalankan aplikasi dan test.
-- [ ] Demo fitur berhasil dan kondisi gagal sudah dilatih.
-- [ ] Setiap anggota memahami project dan kontribusinya.
+- [ ] Minimal enam test case ditulis dengan hasil aktual.
+- [ ] Minimal empat test otomatis dijalankan.
+- [ ] Diagram class atau penjelasan desain sesuai source code.
+- [ ] README berisi petunjuk menjalankan aplikasi dan test.
+- [ ] Batasan project dan penggunaan AI dinyatakan dengan jujur.
+- [ ] Semua berkas wajib dimasukkan dalam satu folder atau repository.
 
-## N. Batasan Akademik
+## M. Integritas Akademik
 
-Project harus merupakan hasil kerja kelompok yang dapat dijelaskan oleh seluruh anggota. Bantuan AI boleh dicatat sebagai bagian dari proses, tetapi tidak menggantikan pemahaman, pengujian, dan tanggung jawab mahasiswa terhadap source code.
+Setiap project harus mencerminkan pemahaman dan pekerjaan individual mahasiswa. Bantuan AI boleh digunakan sebagai coding assistant dan harus dicatat, tetapi tidak menggantikan pemahaman, pengujian, serta tanggung jawab mahasiswa terhadap source code dan dokumentasi yang dikumpulkan.
